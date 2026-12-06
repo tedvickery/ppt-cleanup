@@ -92,6 +92,39 @@
     .story .highlight { color: var(--snap); font-weight: 700; }
 
     .features { padding: 80px 24px; max-width: 800px; margin: 0 auto; }
+
+
+    details.accordion { border-top: 1px solid #e5e5e5; }
+    details.accordion summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      list-style: none;
+      padding: 28px 0;
+      border-bottom: 1px solid #e5e5e5;
+      user-select: none;
+    }
+    details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion[open] summary { border-bottom: none; }
+    details.accordion summary .acc-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--grey);
+    }
+    details.accordion summary .acc-arrow {
+      font-size: 20px;
+      color: var(--grey);
+      transition: transform 0.2s;
+      line-height: 1;
+      font-weight: 300;
+    }
+    details.accordion[open] summary .acc-arrow { transform: rotate(45deg); }
+    details.accordion .acc-body { padding-bottom: 40px; }
+    .accordion-wrap { max-width: 800px; margin: 0 auto; padding: 40px 24px; }
+
     .section-label {
       font-size: 11px;
       font-weight: 700;
@@ -112,9 +145,7 @@
     .feature h3 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
     .feature p { font-size: 14px; color: var(--grey); line-height: 1.6; font-weight: 500; }
 
-    .how { background: var(--light); padding: 80px 24px; }
-    .how-inner { max-width: 640px; margin: 0 auto; }
-    .steps { margin-top: 40px; display: flex; flex-direction: column; }
+    .steps { display: flex; flex-direction: column; }
     .step {
       display: flex;
       gap: 24px;
@@ -126,8 +157,7 @@
     .step-text h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
     .step-text p { font-size: 14px; color: var(--grey); font-weight: 500; }
 
-    .install { padding: 80px 24px; max-width: 640px; margin: 0 auto; }
-    .install-steps { margin-top: 40px; display: flex; flex-direction: column; }
+    .install-steps { display: flex; flex-direction: column; }
     .install-step {
       display: flex;
       gap: 24px;
@@ -249,153 +279,161 @@
   </div>
 </section>
 
-<section class="features">
-  <div class="section-label">What SnapBack fixes</div>
-  <div class="feature-list">
-    <div class="feature">
-      <div class="feature-icon">🔤</div>
-      <h3>Fonts</h3>
-      <p>Snaps every text box to your master font: heading and body. Run-level overrides stripped out.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🎨</div>
-      <h3>Colours</h3>
-      <p>Shape fills, font colours, borders: all snapped to the nearest colour in your theme palette.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📐</div>
-      <h3>Title position</h3>
-      <p>Reads your master layout and snaps the title box to exactly where it should be.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📏</div>
-      <h3>Font sizes</h3>
-      <p>Normalises font sizes across similar shapes. Small drifts corrected, big jumps left alone.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">↩️</div>
-      <h3>Always undoable</h3>
-      <p>Every change is reversible. Hit Ctrl+Z and it's all gone. Zero risk.</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">⚡</div>
-      <h3>Instant</h3>
-      <p>Works directly inside PowerPoint. No export, no upload, no waiting.</p>
-    </div>
-  </div>
-</section>
+<div class="accordion-wrap">
 
-<section class="how">
-  <div class="how-inner">
-    <div class="section-label">How it works</div>
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <div class="step-text">
-          <h3>Open your branded master deck</h3>
-          <p>Start with a PowerPoint file that already has your company template applied.</p>
+  <details class="accordion">
+    <summary><span class="acc-label">What SnapBack fixes</span><span class="acc-arrow">+</span></summary>
+    <div class="acc-body">
+      <div class="feature-list">
+        <div class="feature">
+          <div class="feature-icon">🔤</div>
+          <h3>Fonts</h3>
+          <p>Snaps every text box to your master font: heading and body. Run-level overrides stripped out.</p>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <div class="step-text">
-          <h3>Paste in your slides</h3>
-          <p>Copy slides from wherever: AI-generated decks, old files, Google Slides exports.</p>
+        <div class="feature">
+          <div class="feature-icon">🎨</div>
+          <h3>Colours</h3>
+          <p>Shape fills, font colours, borders: all snapped to the nearest colour in your theme palette.</p>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <div class="step-text">
-          <h3>Open SnapBack from the ribbon</h3>
-          <p>Find SnapBack in the Home tab. It reads your master template automatically.</p>
+        <div class="feature">
+          <div class="feature-icon">📐</div>
+          <h3>Title position</h3>
+          <p>Reads your master layout and snaps the title box to exactly where it should be.</p>
         </div>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <div class="step-text">
-          <h3>Hit the button</h3>
-          <p>Select a slide, click SnapBack. Done in seconds.</p>
+        <div class="feature">
+          <div class="feature-icon">📏</div>
+          <h3>Font sizes</h3>
+          <p>Normalises font sizes across similar shapes. Small drifts corrected, big jumps left alone.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">↩️</div>
+          <h3>Always undoable</h3>
+          <p>Every change is reversible. Hit Ctrl+Z and it's all gone. Zero risk.</p>
+        </div>
+        <div class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Instant</h3>
+          <p>Works directly inside PowerPoint. No export, no upload, no waiting.</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </details>
 
-<section class="install">
-  <div class="section-label">How to install</div>
-  <div class="install-steps">
-    <div class="install-step">
-      <div class="step-num">01</div>
-      <div class="step-text">
-        <h3>Open PowerPoint</h3>
-        <p>Open any PowerPoint presentation on desktop or web.</p>
+  <details class="accordion">
+    <summary><span class="acc-label">How it works</span><span class="acc-arrow">+</span></summary>
+    <div class="acc-body">
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">01</div>
+          <div class="step-text">
+            <h3>Open your branded master deck</h3>
+            <p>Start with a PowerPoint file that already has your company template applied.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">02</div>
+          <div class="step-text">
+            <h3>Paste in your slides</h3>
+            <p>Copy slides from wherever: AI-generated decks, old files, Google Slides exports.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">03</div>
+          <div class="step-text">
+            <h3>Open SnapBack from the ribbon</h3>
+            <p>Find SnapBack in the Home tab. It reads your master template automatically.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">04</div>
+          <div class="step-text">
+            <h3>Hit the button</h3>
+            <p>Select a slide, click SnapBack. Done in seconds.</p>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="install-step">
-      <div class="step-num">02</div>
-      <div class="step-text">
-        <h3>Go to Home → Add-ins</h3>
-        <p>In the ribbon, click the <strong>Home</strong> tab, then click <strong>Add-ins</strong>.</p>
-      </div>
-    </div>
-    <div class="install-step">
-      <div class="step-num">03</div>
-      <div class="step-text">
-        <h3>Search "SnapBack"</h3>
-        <p>Type <strong>SnapBack</strong> in the search box and hit Add. It installs in seconds.</p>
-      </div>
-    </div>
-    <div class="install-step">
-      <div class="step-num">04</div>
-      <div class="step-text">
-        <h3>It's in your ribbon</h3>
-        <p>SnapBack appears in your Home tab ready to use: no restart needed.</p>
-      </div>
-    </div>
-    <div class="install-step">
-      <div class="step-num">05</div>
-      <div class="step-text">
-        <h3>For teams: org-wide deploy</h3>
-        <p>IT admins can push SnapBack to everyone via <strong>admin.microsoft.com → Settings → Integrated Apps</strong>. Search for SnapBack and deploy: no individual installs needed.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </details>
 
-<section style="background: #f8f8f8; padding: 80px 24px; border-top: 1px solid #e5e5e5;">
-  <div style="max-width: 640px; margin: 0 auto;">
-    <div class="section-label">For InfoSec and IT</div>
-    <h2 style="font-size: 28px; font-weight: 800; letter-spacing: -1px; margin-bottom: 24px; line-height: 1.2;">Nothing leaves PowerPoint.</h2>
-    <p style="font-size: 16px; color: #4b4b4b; line-height: 1.8; font-weight: 500; margin-bottom: 20px;">SnapBack runs entirely within PowerPoint. It reads your master template and applies formatting changes to the open slide: that's it. No data is sent to external servers, no slide content is transmitted anywhere, and nothing is stored outside of PowerPoint's own memory.</p>
-    <p style="font-size: 16px; color: #4b4b4b; line-height: 1.8; font-weight: 500; margin-bottom: 40px;">The add-in is listed on Microsoft AppSource and served over HTTPS. The only external call it makes is loading the add-in interface itself when PowerPoint opens it: identical to loading any internal web tool. Once loaded, all processing is local.</p>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #e5e5e5; border: 2px solid #e5e5e5;">
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No slide data transmitted</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Slide content, text and images never leave PowerPoint. All formatting logic runs in-memory inside the add-in.</div>
-      </div>
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No AI or third-party processing</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">SnapBack uses no AI models. It applies deterministic formatting rules: no content is analysed or interpreted externally.</div>
-      </div>
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No persistent storage</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Nothing is written to disk or stored in the cloud. Changes are made directly to the open PowerPoint file in memory.</div>
-      </div>
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Microsoft AppSource certified</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Listed on Microsoft AppSource and deployable via Microsoft 365 Admin Centre: the same mechanism used for any approved Office add-in. Full IT control over rollout and removal.</div>
-      </div>
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">HTTPS only</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">The add-in interface is served over HTTPS with standard browser security. No special network permissions or firewall rules required.</div>
-      </div>
-      <div style="background: #fff; padding: 24px;">
-        <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Fully reversible</div>
-        <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Every change SnapBack makes is a standard PowerPoint edit. Ctrl+Z undoes everything instantly. No risk to the original file.</div>
+  <details class="accordion">
+    <summary><span class="acc-label">How to install</span><span class="acc-arrow">+</span></summary>
+    <div class="acc-body">
+      <div class="install-steps">
+        <div class="install-step">
+          <div class="step-num">01</div>
+          <div class="step-text">
+            <h3>Open PowerPoint</h3>
+            <p>Open any PowerPoint presentation on desktop or web.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">02</div>
+          <div class="step-text">
+            <h3>Go to Home → Add-ins</h3>
+            <p>In the ribbon, click the <strong>Home</strong> tab, then click <strong>Add-ins</strong>.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">03</div>
+          <div class="step-text">
+            <h3>Search "SnapBack"</h3>
+            <p>Type <strong>SnapBack</strong> in the search box and hit Add. It installs in seconds.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">04</div>
+          <div class="step-text">
+            <h3>It's in your ribbon</h3>
+            <p>SnapBack appears in your Home tab ready to use: no restart needed.</p>
+          </div>
+        </div>
+        <div class="install-step">
+          <div class="step-num">05</div>
+          <div class="step-text">
+            <h3>For teams: org-wide deploy</h3>
+            <p>IT admins can push SnapBack to everyone via <strong>admin.microsoft.com → Settings → Integrated Apps</strong>. Search for SnapBack and deploy: no individual installs needed.</p>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </details>
+
+  <details class="accordion">
+    <summary><span class="acc-label">For InfoSec and IT</span><span class="acc-arrow">+</span></summary>
+    <div class="acc-body">
+      <h2 style="font-size: 24px; font-weight: 800; letter-spacing: -0.5px; margin-bottom: 20px; line-height: 1.2;">Nothing leaves PowerPoint.</h2>
+      <p style="font-size: 15px; color: #4b4b4b; line-height: 1.8; font-weight: 500; margin-bottom: 16px;">SnapBack runs entirely within PowerPoint. It reads your master template and applies formatting changes to the open slide: that's it. No data is sent to external servers, no slide content is transmitted anywhere, and nothing is stored outside of PowerPoint's own memory.</p>
+      <p style="font-size: 15px; color: #4b4b4b; line-height: 1.8; font-weight: 500; margin-bottom: 32px;">The add-in is listed on Microsoft AppSource and served over HTTPS. The only external call it makes is loading the add-in interface itself when PowerPoint opens it: identical to loading any internal web tool. Once loaded, all processing is local.</p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #e5e5e5; border: 2px solid #e5e5e5;">
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No slide data transmitted</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Slide content, text and images never leave PowerPoint. All formatting logic runs in-memory inside the add-in.</div>
+        </div>
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No AI or third-party processing</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">SnapBack uses no AI models. It applies deterministic formatting rules: no content is analysed or interpreted externally.</div>
+        </div>
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">No persistent storage</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Nothing is written to disk or stored in the cloud. Changes are made directly to the open PowerPoint file in memory.</div>
+        </div>
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Microsoft AppSource certified</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Listed on Microsoft AppSource and deployable via Microsoft 365 Admin Centre: the same mechanism used for any approved Office add-in. Full IT control over rollout and removal.</div>
+        </div>
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">HTTPS only</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">The add-in interface is served over HTTPS with standard browser security. No special network permissions or firewall rules required.</div>
+        </div>
+        <div style="background: #fff; padding: 24px;">
+          <div style="font-size: 13px; font-weight: 700; margin-bottom: 6px;">Fully reversible</div>
+          <div style="font-size: 13px; color: #6b6b6b; font-weight: 500; line-height: 1.5;">Every change SnapBack makes is a standard PowerPoint edit. Ctrl+Z undoes everything instantly. No risk to the original file.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+</div>
 
 <section class="undo">
   <h2>Don't like it? Undo it.</h2>
